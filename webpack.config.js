@@ -23,10 +23,7 @@ module.exports = (env, argv) => {
       modules: [
         path.resolve('./src'),
         path.resolve('./node_modules')
-      ],
-      fallback: {
-        util: require.resolve("util/")
-      }
+      ]
     },
     module: {
       rules: [
@@ -67,7 +64,6 @@ module.exports = (env, argv) => {
     plugins: [
       new VueLoaderPlugin(),
       new webpack.DefinePlugin({
-        'process.env': JSON.stringify(process.env),
         'process.env.NODE_ENV': JSON.stringify(mode)
       }),
     ]
